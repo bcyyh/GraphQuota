@@ -1,0 +1,74 @@
+{
+  "status": "SEALED_BEFORE_READER_PREDICTIONS",
+  "created_utc": "2026-10-28T05:17:31.599470+00:00",
+  "design": "Post-hoc frozen-parameter downstream and mechanistic follow-up; not a new blind test",
+  "training": 0,
+  "target_parameter_search": 0,
+  "method_selection_from_results": false,
+  "reader": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "dtype": "bfloat16",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "do_sample": false,
+    "max_new_tokens": 64,
+    "seed": 20261028,
+    "max_model_len": 32768,
+    "weight_updates": 0,
+    "prompt_trials": 1,
+    "system_prompt": "You are a question-answering assistant. Answer the question using only the provided passages. Return only the answer, without explanation.",
+    "user_template": "Passages:\n\n{numbered_public_passages}\n\nQuestion: {question}\nAnswer:",
+    "overflow": "Abort and report; do not silently truncate any Top-K passage"
+  },
+  "methods": [
+    "PG_Pointwise512",
+    "MMR_PG_lambda08",
+    "PG_GraphPointwise",
+    "InPool_PPR_NoQuota",
+    "BEVERS_PathProduct_NoQuota",
+    "PG_GraphQuotaTop10"
+  ],
+  "budgets": [
+    2,
+    5,
+    10,
+    20
+  ],
+  "New500": "All 500 per dataset; 1500 total",
+  "fixed_panel": {
+    "N_per_dataset": 100,
+    "selection": "100 smallest SHA256(20261028|dataset|id|normalized_question); no annotations in selection",
+    "rationale": "Deterministic hash-sampled fixed-budget evaluation panel; full fixed1000 retained for retrieval and latency analyses"
+  },
+  "qa_metrics": [
+    "normalized_answer_EM",
+    "max_alias_token_F1",
+    "gold_supported_EM"
+  ],
+  "supported_qa_definition": "EM==1 and full official support unit set in the same supplied Top-K context; F1-supported endpoint is supplementary",
+  "statistics": {
+    "bootstrap": 10000,
+    "unit": "existing shared-support connected components",
+    "seed": 20261028,
+    "primary_new_family": 180,
+    "formula": "3 datasets x 4 budgets x 5 pairwise baselines x 3 QA endpoints",
+    "fixed_panel_family": 180,
+    "families": "Separate from old main3040 / New500 primary12 / exploratory54",
+    "p_values": "two-sided component sign flip; binary endpoints exact, continuous F1 100000 fixed Monte Carlo signs with add-one correction",
+    "Holm": "All 180 prespecified comparisons per cohort family; no dropping null or negative comparisons"
+  },
+  "mechanism": {
+    "four_doc_chains": "Official evidence triples, unique normalized-title mapping; ambiguous pairings excluded and counted",
+    "chain_order": "Higher frozen base score root is chain1; tie by normalized title, fixed across methods",
+    "missing_rank": 21,
+    "rank_label": "Top20-censored rank; no claim about unobserved full ranking",
+    "hubs": "Top20 weighted in-degree nodes of the same 200-node induced graph; ties by pool position",
+    "interpretation": "Descriptive matched contrasts; no precommitment that all gains must be hub dilution"
+  },
+  "efficiency": {
+    "existing_timings": "Preserve exact scopes, means vs medians and hardware; do not add component medians into a measured end-to-end latency",
+    "new_timing": "No model re-training; any hardware-dependent new benchmark separated from archived original hardware timings"
+  },
+  "stop": "After these three supplements, freeze results and update manuscript without choosing new algorithms or thresholds"
+}

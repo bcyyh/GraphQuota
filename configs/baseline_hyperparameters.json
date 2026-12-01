@@ -1,0 +1,16 @@
+{
+  "MMR": {
+    "lambda_relevance": 0.8,
+    "relevance": "normalized frozen Single512 on natural BGE200",
+    "redundancy": "max dense cosine to selected set",
+    "first": "highest Single512",
+    "selection": "unchanged CFEVER-frozen lambda, no new dataset fitting"
+  },
+  "HopRAG_StaticArrival_Style": {
+    "weight": 0.25,
+    "relevance": "normalized Dense_BGE_M3 cosine on natural200",
+    "arrival": "distinct natural dense Top20 sources whose public text mentions candidate page title; same original static adapter",
+    "original_HopRAG": false
+  },
+  "new_target_parameters_selected": 0
+}
